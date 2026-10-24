@@ -97,15 +97,18 @@ struct ContentView: View {
         draft = ""
     }
 
-    /// 「子が追加された」を見張る。自分が送ったものも、ほかの端末が送ったものも、同じ道で届く
+    /// 「子が追加された」と「子が消えた」を見張る。自分が送ったものも、ほかの端末が送ったものも、同じ道で届く
     private func listen() {
-        messagesRef
-            .queryLimited(toLast: 50)
-            .observe(.childAdded) { snapshot in
-                if let message = Message(id: snapshot.key, value: snapshot.value) {
-                    messages.append(message)
-                }
+        let query = messagesRef.queryLimited(toLast: 50)
+        query.observe(.childAdded) { snapshot in
+            if let message = Message(id: snapshot.key, value: snapshot.value) {
+                messages.append(message)
             }
+        }
+        // 「子が消えた」は別のイベント。見張らないと、コンソールで消しても画面に残る
+        query.observe(.childRemoved) { snapshot in
+            messages.removeAll { $0.id == snapshot.key }
+        }
     }
 }
 
