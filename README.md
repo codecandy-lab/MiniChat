@@ -9,4 +9,7 @@ Realtime Database で、送ったメッセージがほかの端末にもすぐ�
 3. Xcode で ▶ 実行
 
 plist が無いと起動時に止まります（`FirebaseApp.configure()`）。
+
+このリポジトリに入っている `GoogleService-Info.plist` は、教材の撮影用の Firebase プロジェクトのものです。
+自分のアプリを作るときは、自分の Firebase プロジェクトで登録してダウンロードした plist に差し替えてください。
 教材で見せるコードは `MiniChat/ContentView.swift` の 1 ファイルです。
